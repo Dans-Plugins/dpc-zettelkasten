@@ -4,14 +4,20 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-11-18
+
 ### Fixed
-- `validate.py` now rejects a `tags` value that is not a list. Before, the key
-  was never inspected, and a string reached `dataset.json` as it was.
-- `validate.py --check-readme` no longer crashes on a citation with no `repo`.
-  Before, a `KeyError` traceback replaced every problem already found.
-- The tools now stop with an error naming the file when `id`, `title`, `type`,
-  `moc` or `summary` is a list. Before, `id` and `moc` crashed `validate.py`
-  with a `TypeError` that named no note, and `title` and `summary` passed.
+
+- The GraphQL engine now keeps `constructor` and `__proto__` as ordinary names
+  in tags, arguments and aliases. Before, a note tagged either one made
+  `{ tags }` raise a `TypeError`, an argument named `__proto__` was accepted
+  instead of reported as unknown, and a field aliased `__proto__` was missing
+  from the result.
+
+## [0.3.6] - 2026-11-15
+
+### Fixed
+
 - The GraphQL engine now treats a name that `Object.prototype` defines as it
   treats any other unknown name. Before, `note(id: "constructor")` returned
   `{}` or raised a `TypeError` instead of `null`, `{ constructor }` failed with
@@ -19,11 +25,18 @@ All notable changes to this project are documented here.
 - The explorer now shows Not found for `#/constructor` and any other name that
   `Object.prototype` defines. Before, the lookup found `Object`'s own property,
   so the page skipped the Not found branch and stopped on a `TypeError`.
-- The GraphQL engine now keeps `constructor` and `__proto__` as ordinary names
-  in tags, arguments and aliases. Before, a note tagged either one made
-  `{ tags }` raise a `TypeError`, an argument named `__proto__` was accepted
-  instead of reported as unknown, and a field aliased `__proto__` was missing
-  from the result.
+
+## [0.3.5] - 2026-11-06
+
+### Fixed
+
+- `validate.py` now rejects a `tags` value that is not a list. Before, the key
+  was never inspected, and a string reached `dataset.json` as it was.
+- `validate.py --check-readme` no longer crashes on a citation with no `repo`.
+  Before, a `KeyError` traceback replaced every problem already found.
+- The tools now stop with an error naming the file when `id`, `title`, `type`,
+  `moc` or `summary` is a list. Before, `id` and `moc` crashed `validate.py`
+  with a `TypeError` that named no note, and `title` and `summary` passed.
 
 ## [0.3.4] - 2026-10-30
 
